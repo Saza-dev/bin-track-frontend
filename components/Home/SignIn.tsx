@@ -32,6 +32,8 @@ export default function SignIn() {
         formData,
       );
 
+      console.log(res);
+
       if (res.status === 200 || res.status === 201) {
         setStatus({ message: "Welcome back! Redirecting...", type: "success" });
         localStorage.setItem("token", res.data.token);

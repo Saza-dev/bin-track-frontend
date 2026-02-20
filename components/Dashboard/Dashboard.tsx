@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { 
-  PlusCircle, 
-  Sprout, 
-  BarChart3, 
-  ArrowRight, 
-  Leaf, 
-  Trash2 
+import {
+  PlusCircle,
+  Sprout,
+  BarChart3,
+  ArrowRight,
+  Leaf,
+  Trash2,
+  Activity,
+  Receipt,
 } from "lucide-react";
 
 export default function Dashboard() {
@@ -29,6 +31,39 @@ export default function Dashboard() {
       bgColor: "bg-emerald-50",
     },
     {
+      title: "Process Compost",
+      description:
+        "Monitor bin tracking, worker logs, and harvest quality metrics.",
+      href: "/process-composte",
+      icon: <Activity className="text-amber-600" size={24} />, // Changed to Activity to match the form icon
+      color: "hover:border-amber-200 hover:shadow-xl hover:shadow-amber-100/50",
+      bgColor: "bg-amber-50/50",
+      // Applying the specific typography style from your forms
+      customStyle: "border-stone-100 transition-all duration-300 group",
+      labelTag: (
+        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[8px] font-black uppercase tracking-tighter mb-3">
+          <div className="w-1 h-1 rounded-full bg-amber-500 animate-pulse" />
+          Real-time Tracking
+        </div>
+      ),
+    },
+    {
+      title: "Compost Selling",
+      description:
+        "Track sales transactions, vehicle logistics, and revenue generation.",
+      href: "/sell-composte",
+      icon: <Receipt className="text-blue-600" size={24} />,
+      color: "hover:border-blue-200 hover:shadow-xl hover:shadow-blue-100/50",
+      bgColor: "bg-blue-50/50",
+      customStyle: "border-stone-100 transition-all duration-300 group",
+      labelTag: (
+        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[8px] font-black uppercase tracking-tighter mb-3">
+          <div className="w-1 h-1 rounded-full bg-blue-500" />
+          Revenue Management
+        </div>
+      ),
+    },
+    {
       title: "Analytics",
       description: "View real-time trends and download PDF reports.",
       href: "/reports",
@@ -43,8 +78,18 @@ export default function Dashboard() {
       {/* Subtle Background Pattern */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
         <svg width="100%" height="100%">
-          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="1" />
+          <pattern
+            id="grid"
+            width="40"
+            height="40"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M 40 0 L 0 0 0 40"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1"
+            />
           </pattern>
           <rect width="100%" height="100%" fill="url(#grid)" />
         </svg>
@@ -58,29 +103,33 @@ export default function Dashboard() {
             <span>Sustainability Portal</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black text-slate-800 tracking-tight mb-4">
-            Comprehensive <span className="text-emerald-600">Waste Tracking</span>
+            Comprehensive{" "}
+            <span className="text-emerald-600">Waste Tracking</span>
           </h1>
           <p className="text-slate-500 text-lg max-w-2xl mx-auto font-medium">
-            Manage your facility`s environmental footprint with real-time logging and advanced data visualization.
+            Manage your facility`s environmental footprint with real-time
+            logging and advanced data visualization.
           </p>
         </div>
 
         {/* Action Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {actions.map((action) => (
-            <Link 
-              key={action.href} 
+            <Link
+              key={action.href}
               href={action.href}
               className={`group relative bg-white border border-stone-100 p-8 rounded-[2.5rem] shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-2 ${action.color}`}
             >
-              <div className={`w-14 h-14 ${action.bgColor} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+              <div
+                className={`w-14 h-14 ${action.bgColor} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}
+              >
                 {action.icon}
               </div>
-              
+
               <h3 className="text-2xl font-bold text-slate-800 mb-2">
                 {action.title}
               </h3>
-              
+
               <p className="text-slate-500 text-sm leading-relaxed mb-8">
                 {action.description}
               </p>
@@ -92,7 +141,7 @@ export default function Dashboard() {
 
               {/* Decorative Corner Element */}
               <div className="absolute top-6 right-8 opacity-0 group-hover:opacity-10 transition-opacity">
-                 <PlusCircle size={40} />
+                <PlusCircle size={40} />
               </div>
             </Link>
           ))}
@@ -102,14 +151,18 @@ export default function Dashboard() {
         <div className="mt-20 border-t border-stone-200 pt-10 flex flex-col md:flex-row justify-between items-center gap-6 text-stone-400">
           <div className="flex items-center gap-6">
             <div className="flex flex-col">
-              <span className="text-[10px] font-black uppercase tracking-tighter">System Status</span>
+              <span className="text-[10px] font-black uppercase tracking-tighter">
+                System Status
+              </span>
               <span className="text-xs font-bold text-emerald-500 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
                 Live & Operational
               </span>
             </div>
           </div>
-          <p className="text-xs font-medium">© 2026 WasteTrack AI • Efficiency through insights.</p>
+          <p className="text-xs font-medium">
+            © 2026 WasteTrack AI • Efficiency through insights.
+          </p>
         </div>
       </div>
     </div>
